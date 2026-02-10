@@ -1,0 +1,225 @@
+<!doctype html>
+<html class="dark" lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Search-Med | Dark Mode Diagnostic Intelligence</title>
+
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+            rel="stylesheet"
+        />
+
+        <script>
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            midnight: "#0F172A",
+                            "navy-search": "#1E293B",
+                            "neon-medical": "#38BDF8",
+                            "soft-cyan": "#22D3EE",
+                        },
+                        fontFamily: {
+                            display: ["Inter", "sans-serif"],
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <style type="text/tailwindcss">
+            body {
+                font-family: "Inter", sans-serif;
+                background-color: #0f172a;
+            }
+
+            .material-symbols-outlined {
+                font-variation-settings:
+                    "FILL" 0,
+                    "wght" 300,
+                    "GRAD" 0,
+                    "opsz" 24;
+            }
+
+            .search-glow {
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+            }
+
+            .search-glow:focus-within {
+                box-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
+            }
+        </style>
+    </head>
+
+    <body class="text-white min-h-screen flex flex-col">
+        <!-- HEADER -->
+        <header class="fixed top-0 left-0 w-full p-8 z-50">
+            <nav class="max-w-7xl mx-auto flex justify-between items-center">
+                <a
+                    class="text-sm font-medium text-slate-400 hover:text-soft-cyan transition-colors"
+                    href="#"
+                >
+                    About
+                </a>
+                <a
+                    class="text-sm font-medium text-slate-400 hover:text-soft-cyan transition-colors"
+                    href="#"
+                >
+                    Scientific Sources
+                </a>
+            </nav>
+        </header>
+
+        <!-- MAIN -->
+        <main
+            class="flex-grow flex flex-col items-center justify-center px-6 relative pt-32 pb-32"
+        >
+            <!-- Glow -->
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-neon-medical/5 rounded-full blur-[120px] pointer-events-none"
+            ></div>
+
+            <!-- TITLE -->
+            <div class="mb-12 text-center relative z-10">
+                <div class="flex items-center justify-center gap-3 mb-3">
+                    <span
+                        class="material-symbols-outlined text-5xl text-neon-medical"
+                    >
+                        medical_services
+                    </span>
+                    <h1
+                        class="text-4xl font-extrabold tracking-tight text-white"
+                    >
+                        Search-Med
+                    </h1>
+                </div>
+                <p
+                    class="text-soft-cyan text-xs font-bold tracking-[0.3em] uppercase opacity-80"
+                >
+                    Scientific Diagnostic Intelligence
+                </p>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="w-full max-w-3xl relative z-10">
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-0.5 bg-neon-medical/20 rounded-2xl blur opacity-75 group-focus-within:opacity-100 transition duration-500"
+                    ></div>
+
+                    <div
+                        class="relative flex items-center bg-navy-search border border-white/20 rounded-2xl overflow-hidden p-2 search-glow transition-all duration-300"
+                    >
+                        <div class="pl-6 text-soft-cyan">
+                            <span class="material-symbols-outlined text-2xl"
+                                >search</span
+                            >
+                        </div>
+
+                        <input
+                            id="searchInput"
+                            class="flex-1 bg-transparent border-0 focus:ring-0 text-white placeholder:text-slate-500 py-6 px-6 text-xl font-light"
+                            placeholder="Enter symptoms, lab markers, or medical keywords..."
+                            type="text"
+                        />
+
+                        <button
+                            id="analyzeBtn"
+                            class="bg-neon-medical hover:bg-soft-cyan text-midnight px-8 py-5 rounded-xl font-bold transition-all shadow-lg shadow-neon-medical/10 mr-1"
+                        >
+                            Analyze
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QUICK SEARCH -->
+                <div class="mt-10 flex items-center justify-center gap-4">
+                    <span
+                        class="text-[10px] font-bold text-slate-500 uppercase tracking-widest"
+                    >
+                        Quick Search:
+                    </span>
+
+                    <div class="flex gap-3">
+                        <button
+                            class="quick px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white hover:bg-white/10 hover:border-soft-cyan/50 transition-all"
+                        >
+                            Anemia
+                        </button>
+                        <button
+                            class="quick px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white hover:bg-white/10 hover:border-soft-cyan/50 transition-all"
+                        >
+                            Glucose
+                        </button>
+                        <button
+                            class="quick px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-white hover:bg-white/10 hover:border-soft-cyan/50 transition-all"
+                        >
+                            Thyroid
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOT NOTE -->
+            <div
+                class="absolute bottom-12 left-1/2 -translate-x-1/2 text-center opacity-40"
+            >
+                <div class="flex flex-col items-center gap-2">
+                    <div
+                        class="w-px h-8 bg-gradient-to-b from-transparent to-soft-cyan"
+                    ></div>
+                    <p
+                        class="text-[10px] text-soft-cyan tracking-[0.3em] uppercase font-semibold"
+                    >
+                        Clinical Grade Analysis Engine
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="p-8 relative z-10">
+            <div class="max-w-3xl mx-auto">
+                <p
+                    class="text-[10px] text-center text-slate-500 leading-relaxed uppercase tracking-widest opacity-60"
+                >
+                    Disclaimer: Search-Med is for informational purposes only
+                    and is not a substitute for professional medical advice,
+                    diagnosis, or treatment.
+                </p>
+            </div>
+        </footer>
+
+        <!-- JS -->
+        <script>
+            const input = document.getElementById("searchInput");
+            const btn = document.getElementById("analyzeBtn");
+            const quicks = document.querySelectorAll(".quick");
+
+            function goToPanel(query) {
+                if (!query) return;
+                window.location.href = `panel.html?q=${encodeURIComponent(query)}`;
+            }
+
+            btn.addEventListener("click", () => goToPanel(input.value));
+
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") goToPanel(input.value);
+            });
+
+            quicks.forEach((b) => {
+                b.addEventListener("click", () =>
+                    goToPanel(b.textContent.trim()),
+                );
+            });
+        </script>
+    </body>
+</html>
